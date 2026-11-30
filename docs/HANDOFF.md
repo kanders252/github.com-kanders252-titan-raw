@@ -57,3 +57,11 @@ Accept Neon terms: https://vercel.com/cyber-titan1/~/integrations/accept-terms/n
 - No secrets in chat or git.
 - Report verified vs configured; never claim auth works until it has been observed.
 - Model routing: Opus 5.5 is the backbone, Sonnet 5.5 does review/UI/E2E, Haiku only for bulk text, Fable 5.1 only as an async escalation.
+
+## Update 2026-11-30
+- Neon `titan-raw-db` provisioned and connected (iad1). Production env: DATABASE_URL (Neon), DIRECT_URL (unpooled), NEXTAUTH_SECRET, NEXTAUTH_URL=https://titan-raw.vercel.app. ENABLE_DEV_LOGIN is NOT set.
+- Production builds run `prisma migrate deploy` via `scripts/vercel-build.sh` (the cloud container can't reach Postgres :5432). Both migrations are applied and 18 recipes are seeded (compliance-gated).
+- `SEED_ON_BUILD=true` is still set in production, so every prod deploy re-runs the seed. Remove it (needs human approval): `vercel env rm SEED_ON_BUILD production --confirm-name SEED_ON_BUILD`
+- Verified on github-com-kanders252-titan-raw.vercel.app: `/`, `/recipes` and `/login` return 200; `/plans` sends signed-out users to /login; `/api/auth/providers` is `{}` (no providers yet, no dev-login).
+- titan-raw.vercel.app is assigned to the project but not yet checked from the container (not in its network allowlist).
+- Next: Google OAuth (redirect https://titan-raw.vercel.app/api/auth/callback/google), add GOOGLE_CLIENT_ID/SECRET, redeploy, then run docs/AUTH_EXERCISE.md.
