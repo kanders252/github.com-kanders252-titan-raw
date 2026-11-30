@@ -41,3 +41,5 @@ next-env.d.ts
 /e2e/.auth/
 /titan-raw.bundle
 /handoff*.md
+.env*
+!.env.example
