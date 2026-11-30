@@ -1,5 +1,7 @@
 # TITAN-RAW — Project Identity
 
+> **Resuming work?** Read `docs/HANDOFF.md` first. It has the current deploy state, the blocker and the ordered next steps.
+
 A structured 100% raw vegan lifestyle app. Philosophy: **abundance and proper nutrient distribution, not restriction.**
 All food is uncooked/unprocessed, never heated above 115°F (46°C), gluten-free, dairy-free and oil-free. Overt fats come only from whole foods (avocado, seeds, nuts, olives, coconut meat).
 
