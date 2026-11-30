@@ -1,0 +1,47 @@
+name: db-migrate
+
+# Manual only: applies Prisma migrations (and optionally the compliance-gated seed)
+# to the production database. Never runs on push or deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Also run the seed (aborts if any recipe fails raw compliance)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    # Secrets live in the GitHub "production" environment (Settings → Environments).
+    environment: production
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.DIRECT_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check secrets are set
+        run: |
+          test -n "$DATABASE_URL" || { echo "DATABASE_URL secret missing"; exit 1; }
+          test -n "$DIRECT_URL" || { echo "DIRECT_URL secret missing"; exit 1; }
+      - name: Migration status (before)
+        run: npx prisma migrate status || true
+      - name: Apply migrations
+        run: npx prisma migrate deploy
+      - name: Seed (compliance-gated)
+        if: ${{ inputs.seed }}
+        run: npx prisma db seed
+      - name: Migration status (after)
+        run: npx prisma migrate status
