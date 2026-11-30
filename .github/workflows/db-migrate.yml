@@ -21,27 +21,43 @@ jobs:
   migrate:
     runs-on: ubuntu-latest
     # Secrets live in the GitHub "production" environment (Settings → Environments).
+    # Only ever run main's code against production.
+    if: github.ref == 'refs/heads/main'
     environment: production
-    env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      DIRECT_URL: ${{ secrets.DIRECT_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+      # Production credentials are set per step (never job-wide), so dependency
+      # install scripts in `npm ci` never see them.
       - run: npm ci
       - name: Check secrets are set
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
         run: |
           test -n "$DATABASE_URL" || { echo "DATABASE_URL secret missing"; exit 1; }
           test -n "$DIRECT_URL" || { echo "DIRECT_URL secret missing"; exit 1; }
       - name: Migration status (before)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
         run: npx prisma migrate status || true
       - name: Apply migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
         run: npx prisma migrate deploy
       - name: Seed (compliance-gated)
         if: ${{ inputs.seed }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
         run: npx prisma db seed
       - name: Migration status (after)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
         run: npx prisma migrate status
