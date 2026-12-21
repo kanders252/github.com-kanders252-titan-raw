@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next-auth/middleware", () => ({ withAuth: () => () => undefined }));
+vi.mock("next/server", () => ({ NextResponse: { next: () => undefined } }));
 const { requiresAuth } = await import("@/middleware");
 
 describe("requiresAuth", () => {
