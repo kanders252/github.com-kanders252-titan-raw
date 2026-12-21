@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CATEGORY_LABELS, type RecipeCategory } from "@/types";
@@ -20,11 +19,6 @@ export function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
         <CardHeader className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{CATEGORY_LABELS[recipe.category]}</Badge>
-            {recipe.isPremium && (
-              <Badge className="gap-1 bg-citrus text-black">
-                <Sparkles className="h-3 w-3" /> Premium
-              </Badge>
-            )}
           </div>
           <CardTitle className="break-words">{recipe.title}</CardTitle>
         </CardHeader>

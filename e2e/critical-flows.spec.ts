@@ -35,7 +35,7 @@ test.describe("critical flows", () => {
     await expect(page.getByLabel("Name")).toHaveValue(name);
 
     await page.getByRole("combobox", { name: "Category" }).click();
-    await page.getByRole("option", { name: "Detox" }).click();
+    await page.getByRole("option", { name: "Fresh Reset" }).click();
 
     await expect(page.getByTestId("plan-day-3")).toBeVisible();
     await expect(page.getByTestId("plan-day-4")).toHaveCount(0);
@@ -98,7 +98,7 @@ test.describe("critical flows", () => {
     await page.getByTestId("start-plan").click();
     await page.waitForURL(/\/daily$/);
     await expect(page.getByText("Day 1 of 3")).toBeVisible();
-    await expect(page.getByTestId("slot-row-BREAKFAST")).toContainText("Anti-Aging Superfood Smoothie");
+    await expect(page.getByTestId("slot-row-BREAKFAST")).toContainText("Wild Blueberry Glow Smoothie");
     await expect(page.getByTestId("slot-row-DESSERT")).toContainText("Chocolate Pecan Pie");
 
     const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/daily"));

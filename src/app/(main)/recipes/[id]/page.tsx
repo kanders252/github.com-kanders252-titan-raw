@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Leaf, Sparkles, Thermometer } from "lucide-react";
+import { ArrowLeft, Leaf, Thermometer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { prisma } from "@/lib/prisma";
@@ -37,11 +37,6 @@ export default async function RecipeDetailPage({ params }: { params: { id: strin
       <header className="space-y-3">
         <div className="flex flex-wrap gap-2">
           <Badge variant="secondary">{CATEGORY_LABELS[recipe.category]}</Badge>
-          {recipe.isPremium && (
-            <Badge className="gap-1 bg-citrus text-black">
-              <Sparkles className="h-3 w-3" /> Premium
-            </Badge>
-          )}
           {recipe.badges.map((b) => (
             <Badge key={b} variant="outline">
               {b}

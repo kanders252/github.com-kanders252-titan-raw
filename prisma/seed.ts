@@ -49,7 +49,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
     category: "DESSERT",
     ingredients: ["2 cups raw pecans, soaked 4 hours", "1 1/2 cups Medjool dates, pitted", "1/2 cup raw cacao powder", "1 ripe banana", "1 tsp vanilla bean powder", "Pinch of sea salt", "1/2 cup raw pecan halves for topping"],
     instructions: ["Process 1 cup soaked pecans with 1/2 cup dates and the salt into a sticky crust; press into a pie dish.", "Blend the remaining dates, banana, cacao and vanilla with 1 cup pecans until silky.", "Spread the filling over the crust and arrange pecan halves on top.", "Chill 2 hours to set, then slice and share."],
-    badges: ["Celebration", "App Exclusive"],
+    badges: ["Celebration"],
     isPremium: true,
     temperatureStatus: RAW,
     fatSource: "soaked raw pecans",
@@ -57,7 +57,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTechniques: ["soak", "process", "blend"],
   },
   {
-    title: "FullyRaw Caesar Salad",
+    title: "Raw Caesar Salad",
     category: "SALAD",
     ingredients: ["2 heads romaine lettuce, chopped", "1/2 cup raw cashews, soaked 4 hours", "1 lemon, juiced", "2 cloves garlic", "1 tbsp raw apple cider vinegar with the mother", "1 tsp kelp granules", "1/2 cup water", "1 cup cherry tomatoes, halved", "2 tbsp hemp seeds"],
     instructions: ["Blend soaked cashews, lemon, garlic, vinegar, kelp and water into a creamy dressing.", "Toss the romaine with the dressing until every leaf is coated.", "Top with cherry tomatoes and hemp seeds."],
@@ -69,7 +69,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTechniques: ["soak", "blend", "chop"],
   },
   {
-    title: "Anti-Aging Superfood Smoothie",
+    title: "Wild Blueberry Glow Smoothie",
     category: "SMOOTHIE",
     ingredients: ["2 cups wild blueberries", "2 ripe bananas", "1 cup fresh spinach", "1 tbsp chia seeds", "1 tbsp raw cacao nibs", "1 tsp camu camu powder", "1 1/2 cups fresh coconut water"],
     instructions: ["Add coconut water and greens to the blender first.", "Add blueberries, bananas, chia, cacao nibs and camu camu.", "Blend on high until completely smooth; pour and enjoy."],
@@ -121,7 +121,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
     category: "SNACK",
     ingredients: ["1 large head cauliflower, cut into florets", "1 cup raw sunflower seeds, soaked 4 hours", "2 red bell peppers", "4 sun-dried tomatoes (raw, sun-dried only)", "2 Medjool dates", "1 tsp sweet paprika", "1/2 tsp cayenne", "1 clove garlic"],
     instructions: ["Blend sunflower seeds, bell peppers, tomatoes, dates, paprika, cayenne and garlic into a thick buffalo coating.", "Toss florets in the coating until fully covered.", "Dehydrate at 110°F for 8–10 hours, turning once, until crisp outside and tender inside."],
-    badges: ["Game Day", "App Exclusive"],
+    badges: ["Game Day"],
     isPremium: true,
     temperatureStatus: RAW,
     fatSource: "soaked raw sunflower seeds",
@@ -145,7 +145,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
     category: "MAIN",
     ingredients: ["3 zucchini, sliced lengthwise into thin sheets", "Marinara: 2 cups fresh tomatoes, 1/2 cup sun-dried tomatoes (raw), 2 dates, 1 clove garlic, fresh basil", "Pesto: 2 cups fresh basil, 1/2 cup raw pine nuts, 1 lemon juiced", "Ricotta: 1 1/2 cups raw macadamia nuts soaked 4 hours, 1 lemon juiced, 1/4 cup water", "2 cups spinach, chopped"],
     instructions: ["Marinate the zucchini sheets in lemon juice and a pinch of salt for 15 minutes.", "Blend the marinara; process the pesto; blend the macadamia ricotta.", "Layer zucchini, marinara, ricotta, spinach and pesto; repeat three times.", "Let rest 30 minutes so the layers meld, then slice."],
-    badges: ["Showstopper", "App Exclusive"],
+    badges: ["Showstopper"],
     isPremium: true,
     temperatureStatus: RAW,
     fatSource: "soaked raw macadamia nuts",
@@ -165,7 +165,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTechniques: ["marinate", "dehydrate", "blend"],
   },
   {
-    title: "Juice for Clear Skin",
+    title: "Garden Glow Juice",
     category: "JUICE",
     ingredients: ["2 large cucumbers", "4 stalks celery", "2 green apples", "1 lemon, peeled", "1 cup fresh parsley", "1-inch piece fresh turmeric root"],
     instructions: ["Chop produce to fit your juicer.", "Juice everything, finishing with the lemon.", "Stir and drink within 20 minutes for peak freshness."],
@@ -239,15 +239,22 @@ export const SEED_RECIPES: SeedRecipe[] = [
   },
 ];
 
+/** Former seed title → current title. Renamed rows are updated in place so recipe IDs (and users' logs) survive. */
+const RENAMED_TITLES: Record<string, string> = {
+  "FullyRaw Caesar Salad": "Raw Caesar Salad",
+  "Anti-Aging Superfood Smoothie": "Wild Blueberry Glow Smoothie",
+  "Juice for Clear Skin": "Garden Glow Juice",
+};
+
 /** Slot → rotating pool of recipe titles used to build template plans. */
 const SLOT_POOLS: Record<MealSlot, string[]> = {
   INFUSED_WATER: ["Cucumber Mint Infused Water", "Lemon Ginger Infused Water", "Strawberry Basil Infused Water"],
-  BREAKFAST: ["Anti-Aging Superfood Smoothie", "Jungle Juice", "Juice for Clear Skin"],
+  BREAKFAST: ["Wild Blueberry Glow Smoothie", "Jungle Juice", "Garden Glow Juice"],
   MORNING_SNACK: ["Carrot Bacon", "Cream Cheese", "Cauliflower Wings"],
-  LUNCH: ["High-Protein Veggie Salad", "FullyRaw Caesar Salad", "Rainbow Buddha Bowls"],
-  AFTERNOON_SNACK: ["Juice for Clear Skin", "Cream Cheese", "Carrot Bacon"],
+  LUNCH: ["High-Protein Veggie Salad", "Raw Caesar Salad", "Rainbow Buddha Bowls"],
+  AFTERNOON_SNACK: ["Garden Glow Juice", "Cream Cheese", "Carrot Bacon"],
   DINNER: ["Creamy Lemon Garlic Pasta Alfredo", "Raw Zucchini Noodle Pad Thai", "Lasagna", "Mac n' Cheese"],
-  EVENING_SNACK: ["Cauliflower Wings", "Jungle Juice", "Anti-Aging Superfood Smoothie"],
+  EVENING_SNACK: ["Cauliflower Wings", "Jungle Juice", "Wild Blueberry Glow Smoothie"],
   DESSERT: ["Chocolate Pecan Pie", "Carrot Cake"],
 };
 
@@ -279,7 +286,12 @@ async function main() {
 
   const idByTitle = new Map<string, string>();
   for (const r of SEED_RECIPES) {
-    const existing = await prisma.recipe.findFirst({ where: { title: r.title }, select: { id: true } });
+    const formerTitles = Object.keys(RENAMED_TITLES).filter((old) => RENAMED_TITLES[old] === r.title);
+    const existing = await prisma.recipe.findFirst({
+      where: { title: { in: [r.title, ...formerTitles] } },
+      select: { id: true },
+      orderBy: { createdAt: "asc" },
+    });
     const saved = existing
       ? await prisma.recipe.update({ where: { id: existing.id }, data: r })
       : await prisma.recipe.create({ data: r });

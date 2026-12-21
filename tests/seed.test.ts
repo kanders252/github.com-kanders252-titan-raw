@@ -3,10 +3,10 @@ import { SEED_RECIPES, assertSeedCompliance } from "../prisma/seed";
 import { validateRawCompliance } from "@/lib/compliance";
 
 const REQUIRED = [
-  "Jungle Juice", "High-Protein Veggie Salad", "Chocolate Pecan Pie", "FullyRaw Caesar Salad",
-  "Anti-Aging Superfood Smoothie", "Creamy Lemon Garlic Pasta Alfredo", "Carrot Cake",
+  "Jungle Juice", "High-Protein Veggie Salad", "Chocolate Pecan Pie", "Raw Caesar Salad",
+  "Wild Blueberry Glow Smoothie", "Creamy Lemon Garlic Pasta Alfredo", "Carrot Cake",
   "Rainbow Buddha Bowls", "Cauliflower Wings", "Mac n' Cheese", "Lasagna", "Carrot Bacon",
-  "Juice for Clear Skin", "Cream Cheese", "Raw Zucchini Noodle Pad Thai",
+  "Garden Glow Juice", "Cream Cheese", "Raw Zucchini Noodle Pad Thai",
 ];
 
 describe("seed data", () => {

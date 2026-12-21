@@ -18,7 +18,7 @@ build ignores it anyway.
 | 0.2 | `npm run db:migrate:status` with both URLs exported | `2 migrations found… not yet applied` (fresh) or `Database schema is up to date!` | `P1001 Can't reach database server`: wrong host or SSL settings |
 | 0.3 | `npm run db:migrate:deploy`, then `npx prisma db seed` | `All migrations have been successfully applied.`, then `✓ All 18 recipes pass validateRawCompliance` and 3 `✓ Template` lines | Any `✗` compliance line (the seed aborts and writes nothing), or a migration error |
 | 0.4 | Set the app env: `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_URL=<exact staging origin, no trailing slash>`, `NEXTAUTH_SECRET=$(openssl rand -base64 32)`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `EMAIL_SERVER`, `EMAIL_FROM` | — | — |
-| 0.5 | Open `<origin>/login` | A **"Continue with Google"** button and an **"Email me a magic link"** button. **No** "Sign in (dev)" button | "Sign in (dev)" visible: **stop**, the dev-login gate is wrong. "No sign-in providers are configured": the env vars aren't loaded |
+| 0.5 | Open `<origin>/login` | A **"Continue with Google"** button and an **"Email me a magic link"** button. **No** "Sign in (dev)" button | "Sign in (dev)" visible: **stop**, the dev-login gate is wrong. "Sign-in is opening soon": the env vars aren't loaded |
 | 0.6 | Open `<origin>/api/auth/providers` | JSON with `google` and `email`, **no** `dev-login` | `dev-login` present: **stop** (security) |
 
 ## 1. Google OAuth round-trip (staging Neon)
