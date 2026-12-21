@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { randomAffirmation } from "@/lib/affirmations";
 import { getCurrentUserId } from "@/lib/auth";
-import { todayKey } from "@/lib/date";
+import { formatDateKey, todayKey } from "@/lib/date";
 import { buildDailyView, findLog, firstIncompleteSlot } from "@/lib/daily-service";
 import { SLOT_COUNT, SLOT_LABELS } from "@/types";
 
@@ -27,7 +27,7 @@ export default async function HomePage() {
       <section className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
         <ProgressRing completed={completed.length} />
         <div className="space-y-1">
-          <p className="text-sm text-muted-foreground">{key}</p>
+          <p className="text-sm text-muted-foreground">{formatDateKey(key)}</p>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
             {completed.length === SLOT_COUNT ? "A fully nourished day! 🌈" : "Today's abundance"}
           </h1>

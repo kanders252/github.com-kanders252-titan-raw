@@ -58,8 +58,8 @@ export const PLAN_CATEGORIES = [
 
 export const PLAN_CATEGORY_LABELS: Record<PlanCategory, string> = {
   BEGINNER: "Beginner",
-  DETOX: "Detox",
-  WEIGHT_LOSS: "Weight Loss",
+  DETOX: "Fresh Reset",
+  WEIGHT_LOSS: "Light & Vibrant",
   CUSTOM: "Custom",
 };
 

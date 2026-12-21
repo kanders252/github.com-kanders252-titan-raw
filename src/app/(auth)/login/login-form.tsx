@@ -62,7 +62,7 @@ export function LoginForm({ callbackUrl, providers, error }: Props) {
       )}
       {none && (
         <p className="text-center text-sm text-muted-foreground">
-          No sign-in providers are configured. Set GOOGLE_CLIENT_ID/SECRET or EMAIL_SERVER (see README).
+          Sign-in is opening soon. Meanwhile, explore the recipe garden and build your shopping list.
         </p>
       )}
     </div>

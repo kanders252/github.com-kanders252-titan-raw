@@ -43,6 +43,13 @@ export function isNearToday(key: string, now: Date = new Date()): boolean {
   return [addDays(today, -1), today, addDays(today, 1)].includes(key);
 }
 
+/** "Monday, Nov 30" for a YYYY-MM-DD key (the key is a calendar day, so format it in UTC). */
+export function formatDateKey(key: string): string {
+  return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" }).format(
+    dateKeyToDb(key),
+  );
+}
+
 export function addDays(key: string, days: number): string {
   const d = dateKeyToDb(key);
   d.setUTCDate(d.getUTCDate() + days);
