@@ -110,5 +110,12 @@ test.describe("critical flows", () => {
   test("protected routes redirect to /login", async ({ page }) => {
     await page.goto("/daily");
     await expect(page).toHaveURL(/\/login\?callbackUrl=/);
+
+    // The plans list is public for browsing; only /plans/new and /plans/<id> need sign-in.
+    await page.goto("/plans");
+    await expect(page).toHaveURL(/\/plans$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Plans" })).toBeVisible();
+    await page.goto("/plans/new");
+    await expect(page).toHaveURL(/\/login\?callbackUrl=/);
   });
 });

@@ -1,51 +1,39 @@
 # TITAN-RAW: Session Handoff
 
-> Read this first in a new Claude Code session. Last updated 2026-11-30.
+> Read this first in a new Claude Code session. Last updated 2026-12-24.
 > State marked **verified** was observed; **configured** means set up but not yet seen working.
 
 ## Goal
 Ship TITAN-RAW, a structured 100% raw vegan app, live on Vercel with a Neon Postgres database, with sign-in observed working.
 
-## Current state
+## Current state (2026-12-24)
 | Area | State |
 |---|---|
-| Code | `main` is green on CI (tsc, lint, build, 150 Vitest, 6 Playwright) and CodeQL: **verified** |
-| Repo | `kanders252/github.com-kanders252-titan-raw` (public). Draft PR #1 has base `baseline`, head `main` |
-| Security | CodeQL, Dependabot (skips major bumps), CODEOWNERS, SECURITY.md, read-only CI: **verified** |
-| Vercel project | Team `cyber-titan1`, project **`titan-raw`** (renamed from `github-com-kanders252-titan-raw`, which Chrome flags as a lookalike), Node 22.x, Git-connected: **verified** |
-| Live site | Builds, but every page returns 500 because there's no DB and no `NEXTAUTH_SECRET` yet: **verified** |
-| Database | Not created. **Blocked:** Neon marketplace terms not yet accepted by the owner |
-| Auth | Google OAuth / magic link: **not configured, not observed** |
-
-## Blocker (owner action)
-Accept Neon terms: https://vercel.com/cyber-titan1/~/integrations/accept-terms/neon?source=cli
+| Live site | https://titan-raw-cyber-titan1.vercel.app is **public** (Vercel Authentication now protects previews only). `/`, `/recipes` (18 recipes) and `/login` return 200 to anonymous visitors: **verified** |
+| Database | Neon (free plan, `iad1`) connected via the Vercel Marketplace. Migrated and seeded: **verified** (live `/recipes` lists all 18) |
+| Production env vars | `DATABASE_URL` (from Neon), `DIRECT_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL` set for Production. `SEED_ON_BUILD` exists but no code reads it |
+| Sign-in | **Not configured.** `/api/auth/providers` returns `{}`, and `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` aren't in Vercel |
+| PR #19 | Fixes `/plans` (the public list) wrongly redirecting to `/login`. CI green, draft, waiting for the owner to merge |
+| Previews | Fail with a NextAuth "server configuration" error because `NEXTAUTH_SECRET` is Production-only. Also, Neon's `DATABASE_URL` targets Preview too, so previews would share the **production** database |
+| Lookalike domain | `github-com-kanders252-titan-raw.vercel.app` is still attached (Chrome flags it as fake). Remove it in Vercel → titan-raw → Settings → Domains |
 
 ## Remaining queue (in order)
-1. **Vercel CLI:** `npm i -g vercel@latest`, then `vercel login` (device flow; the owner approves in the browser). Then `vercel link --yes --project titan-raw`.
-2. **Create the DB:** `vercel integration add neon --name titan-raw-db --meta region=iad1 --no-env-pull`
-3. **Production env vars** (`vercel env add <NAME> production`):
-   - `DIRECT_URL` = the value of `DATABASE_URL_UNPOOLED`
-   - `NEXTAUTH_SECRET` = `openssl rand -base64 32`
-   - `NEXTAUTH_URL` = the final `https://titan-raw….vercel.app` (check with `vercel project inspect titan-raw`)
-   - **Never** set `ENABLE_DEV_LOGIN`.
-4. **Migrate + seed** (migrations never run on deploy), using either route:
-   - `vercel env pull .env.production.local`, then `npx prisma migrate deploy && npx prisma db seed` with those vars
-   - GitHub Actions → **db-migrate** → Run workflow. It needs the GitHub environment `production` with secrets `DATABASE_URL` and `DIRECT_URL`.
-   - Expect "All 18 recipes pass validateRawCompliance" and 3 "✓ Template" lines.
-5. **Deploy:** `vercel deploy --prod`. Verify `/`, `/recipes` and `/plans` return 200 and that `/api/auth/providers` has **no** `dev-login`.
-6. **Google OAuth (owner):**
-   - Create an OAuth client with redirect URI `https://<domain>/api/auth/callback/google`.
-   - Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then redeploy.
-   - The owner runs `docs/AUTH_EXERCISE.md`.
-7. **Owner decisions:**
+1. **Owner:** merge PR #19, then confirm `/plans` returns 200 when logged out.
+2. **Owner:** Google OAuth client.
+   - Redirect URI: `https://titan-raw-cyber-titan1.vercel.app/api/auth/callback/google`.
+   - Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (Production), then redeploy.
+   - Verify `/api/auth/providers` lists `google`, then run `docs/AUTH_EXERCISE.md`.
+3. **Owner:** remove the lookalike domain (above).
+4. Previews: give them their own Neon branch (per-preview branching) and a Preview-only `NEXTAUTH_SECRET` before relying on them.
+5. Owner decisions:
    - repo visibility
-   - PR #1 merge path (keep `baseline`, or force-push `main` with explicit approval)
-   - whether logout must revoke JWTs server-side
-   - closing the failing major-version Dependabot PRs (#5, #8, #9, #10)
+   - PR #1 merge path
+   - JWT logout revocation
+   - closing the failing major-version Dependabot PRs
 
 ## Cloud environment notes
-- The personal environment **titan-raw** allows: `github.com`, `api.vercel.com`, `console.neon.tech`, `vercel.com`, `github-com-kanders252-titan-raw.vercel.app`.
-- To verify the renamed site, the new `*.vercel.app` hostname must be added to that list.
+- The personal environment **titan-raw** allows: `github.com`, `api.vercel.com`, `console.neon.tech`, `vercel.com`, `titan-raw.vercel.app`, `titan-raw-cyber-titan1.vercel.app`, `github-com-kanders252-titan-raw.vercel.app`.
+- The Vercel MCP tools (when connected) can read the project, env var names, deployments and protected URLs. Use them before the CLI.
 - Installing the Vercel plugin and the Vercel MCP server was refused by the permission classifier (both change Claude's own config). The CLI is enough.
 
 ## Non-negotiables (from the original spec)
