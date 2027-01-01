@@ -49,7 +49,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Chocolate Pecan Pie",
     category: "DESSERT",
-    ingredients: ["2 cups raw pecans, soaked 4 hours", "1 1/2 cups Medjool dates, pitted", "1/2 cup raw cacao powder", "1 ripe banana", "1 tsp vanilla bean powder", "Pinch of sea salt", "1/2 cup raw pecan halves for topping"],
+    ingredients: ["2 cups raw pecans, soaked 4 hours in the refrigerator", "1 1/2 cups Medjool dates, pitted", "1/2 cup raw cacao powder", "1 ripe banana", "1 tsp vanilla bean powder", "Pinch of sea salt", "1/2 cup raw pecan halves for topping"],
     instructions: ["Process 1 cup soaked pecans with 1/2 cup dates and the salt into a sticky crust; press into a pie dish.", "Blend the remaining dates, banana, cacao and vanilla with 1 cup pecans until silky.", "Spread the filling over the crust and arrange pecan halves on top.", "Chill 2 hours to set, then slice and share."],
     badges: ["Celebration"],
     isPremium: true,
@@ -61,7 +61,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Raw Caesar Salad",
     category: "SALAD",
-    ingredients: ["2 heads romaine lettuce, chopped", "1/2 cup raw cashews, soaked 4 hours", "1 lemon, juiced", "2 cloves garlic", "1 tbsp raw apple cider vinegar with the mother", "1 tsp kelp granules", "1/2 cup water", "1 cup cherry tomatoes, halved", "2 tbsp hemp seeds"],
+    ingredients: ["2 heads romaine lettuce, chopped", "1/2 cup raw cashews, soaked 4 hours in the refrigerator", "1 lemon, juiced", "2 cloves garlic", "1 tbsp raw apple cider vinegar with the mother", "1 tsp kelp granules", "1/2 cup water", "1 cup cherry tomatoes, halved", "2 tbsp hemp seeds"],
     instructions: ["Blend soaked cashews, lemon, garlic, vinegar, kelp and water into a creamy dressing.", "Toss the romaine with the dressing until every leaf is coated.", "Top with cherry tomatoes and hemp seeds."],
     badges: ["Classic", "Crowd Favorite"],
     isPremium: false,
@@ -85,7 +85,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Creamy Lemon Garlic Pasta Alfredo",
     category: "MAIN",
-    ingredients: ["3 medium zucchini", "1 cup raw cashews, soaked 4 hours", "1 lemon, juiced, plus zest", "3 cloves garlic", "1/2 cup water", "1/2 tsp Himalayan salt", "1/4 cup fresh basil, chopped", "Cracked black pepper"],
+    ingredients: ["3 medium zucchini", "1 cup raw cashews, soaked 4 hours in the refrigerator", "1 lemon, juiced, plus zest", "3 cloves garlic", "1/2 cup water", "1/2 tsp Himalayan salt", "1/4 cup fresh basil, chopped", "Cracked black pepper"],
     instructions: ["Spiralize zucchini into noodles and pat dry.", "Blend cashews, lemon juice, zest, garlic, water and salt into a thick Alfredo sauce.", "Fold the sauce through the noodles and finish with basil and pepper."],
     badges: ["Comfort Food", "Quick"],
     isPremium: false,
@@ -97,7 +97,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Carrot Cake",
     category: "DESSERT",
-    ingredients: ["3 cups grated carrots", "1 1/2 cups raw walnuts", "1 cup Medjool dates, pitted", "1/2 cup raisins", "1/2 cup shredded young coconut meat", "2 tsp cinnamon", "1/2 tsp nutmeg", "Frosting: 1 cup raw cashews soaked 4 hours, 1/2 lemon juiced, 4 dates, 1/3 cup water"],
+    ingredients: ["3 cups grated carrots", "1 1/2 cups raw walnuts", "1 cup Medjool dates, pitted", "1/2 cup raisins", "1/2 cup shredded young coconut meat", "2 tsp cinnamon", "1/2 tsp nutmeg", "Frosting: 1 cup raw cashews soaked 4 hours in the refrigerator, 1/2 lemon juiced, 4 dates, 1/3 cup water"],
     instructions: ["Process walnuts and dates until crumbly and sticky.", "Pulse in carrots, raisins, coconut meat and spices until combined; press into a cake pan.", "Blend the frosting ingredients until fluffy and spread over the cake.", "Chill 2 hours before slicing."],
     badges: ["Celebration", "Seasonal"],
     isPremium: true,
@@ -123,7 +123,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Cauliflower Wings",
     category: "SNACK",
-    ingredients: ["1 large head cauliflower, cut into florets", "1 cup raw sunflower seeds, soaked 4 hours", "2 red bell peppers", "4 sun-dried tomatoes (raw, sun-dried only)", "2 Medjool dates", "1 tsp sweet paprika", "1/2 tsp cayenne", "1 clove garlic"],
+    ingredients: ["1 large head cauliflower, cut into florets", "1 cup raw sunflower seeds, soaked 4 hours in the refrigerator", "2 red bell peppers", "4 sun-dried tomatoes (raw, sun-dried only)", "2 Medjool dates", "1 tsp sweet paprika", "1/2 tsp cayenne", "1 clove garlic"],
     instructions: ["Blend sunflower seeds, bell peppers, tomatoes, dates, paprika, cayenne and garlic into a thick buffalo coating.", "Toss florets in the coating until fully covered.", "Dehydrate at 110°F for 8–10 hours, turning once, until crisp outside and tender inside."],
     badges: ["Game Day"],
     isPremium: true,
@@ -135,7 +135,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Mac n' Cheese",
     category: "MAIN",
-    ingredients: ["3 yellow squash, spiralized and cut into elbows", "1 cup raw cashews, soaked 4 hours", "1 red bell pepper", "1/2 lemon, juiced", "1/2 tsp turmeric", "1 clove garlic", "1/2 tsp Himalayan salt", "1/3 cup water"],
+    ingredients: ["3 yellow squash, spiralized and cut into elbows", "1 cup raw cashews, soaked 4 hours in the refrigerator", "1 red bell pepper", "1/2 lemon, juiced", "1/2 tsp turmeric", "1 clove garlic", "1/2 tsp Himalayan salt", "1/3 cup water"],
     instructions: ["Spiralize squash and cut the noodles into short elbows.", "Blend cashews, bell pepper, lemon, turmeric, garlic, salt and water into a golden cheese sauce.", "Fold the sauce through the squash elbows and serve."],
     badges: ["Comfort Food", "Kid-Friendly"],
     isPremium: false,
@@ -147,7 +147,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Lasagna",
     category: "MAIN",
-    ingredients: ["3 zucchini, sliced lengthwise into thin sheets", "Marinara: 2 cups fresh tomatoes, 1/2 cup sun-dried tomatoes (raw), 2 dates, 1 clove garlic, fresh basil", "Pesto: 2 cups fresh basil, 1/2 cup raw pine nuts, 1 lemon juiced", "Ricotta: 1 1/2 cups raw macadamia nuts soaked 4 hours, 1 lemon juiced, 1/4 cup water", "2 cups spinach, chopped"],
+    ingredients: ["3 zucchini, sliced lengthwise into thin sheets", "Marinara: 2 cups fresh tomatoes, 1/2 cup sun-dried tomatoes (raw), 2 dates, 1 clove garlic, fresh basil", "Pesto: 2 cups fresh basil, 1/2 cup raw pine nuts, 1 lemon juiced", "Ricotta: 1 1/2 cups raw macadamia nuts soaked 4 hours in the refrigerator, 1 lemon juiced, 1/4 cup water", "2 cups spinach, chopped"],
     instructions: ["Marinate the zucchini sheets in lemon juice and a pinch of salt for 15 minutes.", "Blend the marinara; process the pesto; blend the macadamia ricotta.", "Layer zucchini, marinara, ricotta, spinach and pesto; repeat three times.", "Let rest 30 minutes so the layers meld, then slice."],
     badges: ["Showstopper"],
     isPremium: true,
@@ -186,7 +186,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
 // Food safety: foods that require refrigeration should not sit at room temperature for more than two hours (one hour above 90°F).
     // Source: FDA, "Are You Storing Food Safely?" (01/18/2023); FDA, "Safe Food Handling" (03/05/2024). Soak/hold in the refrigerator.
     ingredients: ["2 cups raw cashews, soaked 4 hours in the refrigerator", "1/2 cup cold water", "1 lemon, juiced", "1 tbsp raw apple cider vinegar with the mother", "1/2 tsp Himalayan salt", "2 tbsp fresh chives, minced"],
-    instructions: ["Drain the cashews and blend with the cold water, lemon juice, vinegar and salt until perfectly smooth and tangy.", "Stir in the chives, transfer to a sealed container and refrigerate right away; chill 2 hours to firm up.", "Serve with crunchy cucumber rounds, bell pepper strips and celery, and return it to the refrigerator within 2 hours (1 hour on days above 90°F)."],
+    instructions: ["Drain the cashews and blend with the cold water, lemon juice, vinegar and salt until perfectly smooth and tangy.", "Stir in the chives, transfer to a sealed container and refrigerate right away; chill 2 hours to firm up.", "Serve with crunchy cucumber rounds, bell pepper strips and celery, and return it to the refrigerator within 2 hours (1 hour on days above 90°F).", "Eat within 2 days."],
     badges: ["Fresh", "Make-Ahead"],
     isPremium: false,
     temperatureStatus: RAW,
