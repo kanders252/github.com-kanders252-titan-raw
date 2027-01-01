@@ -24,3 +24,21 @@ describe("seed data", () => {
     expect(() => assertSeedCompliance([...SEED_RECIPES, bad])).toThrow(/failed raw compliance/);
   });
 });
+
+describe("seed data: food safety", () => {
+  const text = (r: (typeof SEED_RECIPES)[number]) => [...r.ingredients, ...r.instructions].join(" ").toLowerCase();
+
+  // FDA, "Selecting and Serving Produce Safely": people more vulnerable to foodborne illness
+  // should avoid raw or lightly cooked sprouts of any kind.
+  it.each(SEED_RECIPES.map((r) => [r.title, r] as const))("%s has no raw sprouts", (_t, r) => {
+    expect(text(r)).not.toMatch(/\bsprout/);
+    expect(r.prepTechniques).not.toContain("sprout");
+  });
+
+  // FDA, "Are You Storing Food Safely?": foods needing refrigeration must not sit at room
+  // temperature for more than two hours.
+  it.each(SEED_RECIPES.map((r) => [r.title, r] as const))("%s has no room-temperature holding", (_t, r) => {
+    expect(text(r)).not.toMatch(/room temperature|ferment/);
+    expect(r.prepTechniques).not.toContain("ferment");
+  });
+});

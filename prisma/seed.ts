@@ -35,14 +35,16 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "High-Protein Veggie Salad",
     category: "SALAD",
-    ingredients: ["4 cups chopped kale", "1 cup sprouted lentils", "1 cup sprouted mung beans", "1 cup broccoli florets, finely chopped", "1 red bell pepper, diced", "1/4 cup hemp seeds", "1 lemon, juiced", "1 clove garlic, minced", "Pinch of Himalayan salt"],
-    instructions: ["Soak lentils and mung beans 8 hours, drain, and sprout 2–3 days, rinsing twice daily.", "Massage the kale with lemon juice, garlic and salt until it softens and darkens.", "Toss in the sprouts, broccoli and bell pepper.", "Shower with hemp seeds and serve generously."],
-    badges: ["High-Protein", "Sprouted"],
+// Food safety: FDA advises that people more vulnerable to foodborne illness avoid raw or lightly cooked sprouts of any kind.
+    // Source: FDA, "Selecting and Serving Produce Safely" (content current as of 03/05/2024). Sprouts replaced with seeds/peas.
+    ingredients: ["4 cups chopped kale", "1 cup fresh shelled green peas", "1/2 cup raw pumpkin seeds", "1 cup broccoli florets, finely chopped", "1 red bell pepper, diced", "1/4 cup hemp seeds", "1 lemon, juiced", "1 clove garlic, minced", "Pinch of Himalayan salt"],
+    instructions: ["Massage the kale with lemon juice, garlic and salt until it softens and darkens.", "Toss in the green peas, pumpkin seeds, broccoli and bell pepper.", "Shower with hemp seeds and serve generously."],
+    badges: ["High-Protein", "Seed-Powered"],
     isPremium: false,
     temperatureStatus: RAW,
     fatSource: "hemp seeds",
     keyMicronutrients: ["Plant Protein", "Iron", "Vitamin K", "Magnesium", "Folate"],
-    prepTechniques: ["soak", "sprout", "massage", "chop"],
+    prepTechniques: ["massage", "chop"],
   },
   {
     title: "Chocolate Pecan Pie",
@@ -107,14 +109,16 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Rainbow Buddha Bowls",
     category: "MAIN",
-    ingredients: ["2 cups shredded purple cabbage", "2 carrots, spiralized", "1 cup sprouted chickpeas", "1 mango, cubed", "1 avocado, sliced", "1 cup cherry tomatoes", "2 cups mixed greens", "Dressing: 1 orange juiced, 1 tbsp raw sesame seeds, 1 tsp fresh ginger"],
-    instructions: ["Soak chickpeas 12 hours, drain, and sprout 2 days.", "Blend the orange juice, sesame seeds and ginger into a bright dressing.", "Arrange greens, cabbage, carrot ribbons, sprouts, mango, tomatoes and avocado in a rainbow.", "Drizzle generously with dressing."],
+// Food safety: FDA advises that people more vulnerable to foodborne illness avoid raw or lightly cooked sprouts of any kind.
+    // Source: FDA, "Selecting and Serving Produce Safely" (content current as of 03/05/2024). Sprouts replaced with seeds/peas.
+    ingredients: ["2 cups shredded purple cabbage", "2 carrots, spiralized", "1/2 cup raw sunflower seeds", "1 mango, cubed", "1 avocado, sliced", "1 cup cherry tomatoes", "2 cups mixed greens", "Dressing: 1 orange juiced, 1 tbsp raw sesame seeds, 1 tsp fresh ginger"],
+    instructions: ["Blend the orange juice, sesame seeds and ginger into a bright dressing.", "Arrange greens, cabbage, carrot ribbons, sunflower seeds, mango, tomatoes and avocado in a rainbow.", "Drizzle generously with dressing."],
     badges: ["Colorful", "Nutrient-Dense"],
     isPremium: false,
     temperatureStatus: RAW,
     fatSource: "avocado",
     keyMicronutrients: ["Vitamin C", "Vitamin A", "Folate", "Potassium", "Plant Protein"],
-    prepTechniques: ["soak", "sprout", "spiralize", "blend", "chop"],
+    prepTechniques: ["spiralize", "blend", "chop"],
   },
   {
     title: "Cauliflower Wings",
@@ -179,20 +183,24 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: "Cream Cheese",
     category: "DIP",
-    ingredients: ["2 cups raw cashews, soaked 4 hours", "1/2 cup water", "1 lemon, juiced", "1 probiotic capsule (dairy-free)", "1/2 tsp Himalayan salt", "2 tbsp fresh chives, minced"],
-    instructions: ["Blend cashews, water and probiotic until perfectly smooth.", "Cover with a cloth and ferment at room temperature for 12–24 hours until tangy.", "Stir in lemon juice, salt and chives. Chill to firm up.", "Serve with crunchy cucumber rounds, bell pepper strips and celery."],
-    badges: ["Cultured", "Make-Ahead"],
+// Food safety: foods that require refrigeration should not sit at room temperature for more than two hours (one hour above 90°F).
+    // Source: FDA, "Are You Storing Food Safely?" (01/18/2023); FDA, "Safe Food Handling" (03/05/2024). Soak/hold in the refrigerator.
+    ingredients: ["2 cups raw cashews, soaked 4 hours in the refrigerator", "1/2 cup cold water", "1 lemon, juiced", "1 tbsp raw apple cider vinegar with the mother", "1/2 tsp Himalayan salt", "2 tbsp fresh chives, minced"],
+    instructions: ["Drain the cashews and blend with the cold water, lemon juice, vinegar and salt until perfectly smooth and tangy.", "Stir in the chives, transfer to a sealed container and refrigerate right away; chill 2 hours to firm up.", "Serve with crunchy cucumber rounds, bell pepper strips and celery, and return it to the refrigerator within 2 hours (1 hour on days above 90°F)."],
+    badges: ["Fresh", "Make-Ahead"],
     isPremium: false,
     temperatureStatus: RAW,
     fatSource: "soaked raw cashews",
-    keyMicronutrients: ["Copper", "Zinc", "Magnesium", "Probiotics"],
-    prepTechniques: ["soak", "blend", "ferment"],
+    keyMicronutrients: ["Copper", "Zinc", "Magnesium"],
+    prepTechniques: ["soak", "blend"],
   },
   {
     title: "Raw Zucchini Noodle Pad Thai",
     category: "MAIN",
-    ingredients: ["3 zucchini, spiralized", "1 carrot, julienned", "1 cup shredded red cabbage", "1 cup mung bean sprouts", "1/4 cup fresh cilantro", "Sauce: 1/2 cup raw almonds soaked 8 hours, 1 lime juiced, 2 dates, 1 tbsp coconut aminos, 1 tsp fresh ginger, 1 clove garlic, 1/3 cup water", "2 tbsp chopped raw almonds for topping"],
-    instructions: ["Spiralize zucchini and combine with carrot, cabbage and sprouts.", "Blend the soaked almonds, lime, dates, aminos, ginger, garlic and water into a creamy sauce.", "Toss the noodles in the sauce, top with cilantro and chopped almonds."],
+// Food safety: FDA advises that people more vulnerable to foodborne illness avoid raw or lightly cooked sprouts of any kind.
+    // Source: FDA, "Selecting and Serving Produce Safely" (content current as of 03/05/2024). Sprouts replaced with seeds/peas.
+    ingredients: ["3 zucchini, spiralized", "1 carrot, julienned", "1 cup shredded red cabbage", "1 cup snap peas, thinly sliced", "1/4 cup fresh cilantro", "Sauce: 1/2 cup raw almonds soaked 8 hours in the refrigerator, 1 lime juiced, 2 dates, 1 tbsp coconut aminos, 1 tsp fresh ginger, 1 clove garlic, 1/3 cup water", "2 tbsp chopped raw almonds for topping"],
+    instructions: ["Spiralize zucchini and combine with carrot, cabbage and snap peas.", "Blend the soaked almonds, lime, dates, aminos, ginger, garlic and water into a creamy sauce.", "Toss the noodles in the sauce, top with cilantro and chopped almonds."],
     badges: ["High-Protein", "Global Flavors"],
     isPremium: false,
     temperatureStatus: RAW,
