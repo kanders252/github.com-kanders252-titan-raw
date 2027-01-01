@@ -27,7 +27,7 @@ export default async function RecipesPage({ searchParams }: { searchParams: { q?
   const recipes = await prisma.recipe.findMany({
     where,
     orderBy: { title: "asc" },
-    select: { id: true, title: true, category: true, badges: true, isPremium: true, keyMicronutrients: true },
+    select: { id: true, title: true, category: true, badges: true, isPremium: true, keyMicronutrients: true, ingredients: true },
   });
 
   const href = (c?: RecipeCategory) => {

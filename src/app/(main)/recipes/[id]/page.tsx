@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Leaf, Thermometer } from "lucide-react";
+import { ArrowLeft, Leaf, Thermometer, TriangleAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { allergenLine } from "@/lib/allergens";
 import { prisma } from "@/lib/prisma";
 import { CATEGORY_LABELS } from "@/types";
 import { IngredientChecklist } from "./ingredient-checklist";
@@ -27,6 +28,7 @@ export default async function RecipeDetailPage({ params }: { params: { id: strin
 
   const ingredients = asStrings(recipe.ingredients);
   const instructions = asStrings(recipe.instructions);
+  const contains = allergenLine(recipe.ingredients);
 
   return (
     <article className="space-y-6">
@@ -44,6 +46,14 @@ export default async function RecipeDetailPage({ params }: { params: { id: strin
           ))}
         </div>
         <h1 className="break-words text-3xl font-bold tracking-tight">{recipe.title}</h1>
+        {contains && (
+          <p
+            className="flex items-start gap-2 rounded-md border border-foreground/40 bg-card px-3 py-2 text-sm font-semibold"
+            data-testid="allergen-line"
+          >
+            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {contains}
+          </p>
+        )}
         <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
           <div className="flex items-center gap-2">
             <Thermometer className="h-4 w-4 text-primary" />
